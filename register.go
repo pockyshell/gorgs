@@ -6,6 +6,20 @@ func (p *Parser) Register(flag Flag) error {
         if flag.Name == "" {
             return errors.New("flag's option 'name' not specified")
         }
+        
+        flag.Changed = false
+        
+        if flag.Value == nil {
+            switch flag.Type {
+            case BoolFlag:
+                flag.Value = false
+            case IntFlag:
+                flag.Value = 0
+            case StringFlag:
+                flag.Value = ""
+            }
+        }
+
         switch flag.Type {
         case BoolFlag:
             _, ok := flag.Value.(bool)
@@ -28,6 +42,7 @@ func (p *Parser) Register(flag Flag) error {
         default:
             return errors.New("unsupported flag type")
         }
+        
         for _, item := range p.Flags {
             if item.Name == flag.Name {
                 return errors.New("duplicate detected")
