@@ -2,6 +2,7 @@ package gorgs
 
 import "testing"
 
+// TestValidate verifies required flag checks and missing flag error formatting.
 func TestValidate(t *testing.T) {
 	t.Run("empty parser", func(t *testing.T) {
 		p := NewParser()
