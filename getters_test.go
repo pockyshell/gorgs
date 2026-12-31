@@ -42,3 +42,44 @@ func TestGetFlag(t *testing.T) {
 		t.Fatalf("getFlag(missing) error = %v, want not found", err)
 	}
 }
+
+func TestIsSet(t *testing.T) {
+	p := &Parser{
+		Flags: []Flag{
+			{Name: "verbose", ShortName: "v", Type: BoolFlag, Changed: false},
+			{Name: "count", ShortName: "c", Type: IntFlag, Changed: true},
+		},
+	}
+
+	got, err := p.IsSet("verbose")
+	if err != nil {
+		t.Fatalf("IsSet(verbose) error = %v", err)
+	}
+	if got {
+		t.Fatal("IsSet(verbose) = true, want false")
+	}
+
+	got, err = p.IsSet("v")
+	if err != nil {
+		t.Fatalf("IsSet(v) error = %v", err)
+	}
+	if got {
+		t.Fatal("IsSet(v) = true, want false")
+	}
+
+	got, err = p.IsSet("c")
+	if err != nil {
+		t.Fatalf("IsSet(c) error = %v", err)
+	}
+	if !got {
+		t.Fatal("IsSet(c) = false, want true")
+	}
+
+	got, err = p.IsSet("missing")
+	if err == nil || !strings.Contains(err.Error(), "not found") {
+		t.Fatalf("IsSet(missing) error = %v, want not found", err)
+	}
+	if got {
+		t.Fatal("IsSet(missing) = true, want false")
+	}
+}
