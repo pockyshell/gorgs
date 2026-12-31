@@ -2,6 +2,8 @@ package gorgs
 
 import "fmt"
 
+// getFlag returns a pointer to the registered flag matching name by its long
+// name or short name. It returns an error if no matching flag exists.
 func (p *Parser) getFlag(name string) (*Flag, error) {
 	idx := p.findLong(name)
 	if idx == -1 {
@@ -13,6 +15,8 @@ func (p *Parser) getFlag(name string) (*Flag, error) {
 	return &p.Flags[idx], nil
 }
 
+// IsSet reports whether the user passed the named flag during parsing.
+// The flag can be looked up by either its long or short name.
 func (p *Parser) IsSet(name string) (bool, error) {
 	flag, err := p.getFlag(name)
 	if err != nil {
@@ -21,6 +25,8 @@ func (p *Parser) IsSet(name string) (bool, error) {
 	return flag.Changed, nil
 }
 
+// GetBool returns the value of a registered boolean flag. It returns an error
+// if the flag does not exist or is not a boolean flag.
 func (p *Parser) GetBool(name string) (bool, error) {
 	flag, err := p.getFlag(name)
 	if err != nil {
@@ -36,6 +42,8 @@ func (p *Parser) GetBool(name string) (bool, error) {
 	return value, nil
 }
 
+// GetInt returns the value of a registered integer flag. It returns an error
+// if the flag does not exist or is not an integer flag.
 func (p *Parser) GetInt(name string) (int, error) {
 	flag, err := p.getFlag(name)
 	if err != nil {
@@ -51,6 +59,8 @@ func (p *Parser) GetInt(name string) (int, error) {
 	return value, nil
 }
 
+// GetString returns the value of a registered string flag. It returns an error
+// if the flag does not exist or is not a string flag.
 func (p *Parser) GetString(name string) (string, error) {
 	flag, err := p.getFlag(name)
 	if err != nil {
