@@ -36,3 +36,26 @@ func TestFindLong(t *testing.T) {
 		t.Fatalf("findLong(v) = %d, want -1", got)
 	}
 }
+
+func TestFindShort(t *testing.T) {
+	p := &Parser{
+		Flags: []Flag{
+			{Name: "verbose", ShortName: "v"},
+			{Name: "count", ShortName: "c"},
+			{Name: "name"},
+		},
+	}
+
+	if got := p.findShort("v"); got != 0 {
+		t.Fatalf("findShort(v) = %d, want 0", got)
+	}
+	if got := p.findShort("c"); got != 1 {
+		t.Fatalf("findShort(c) = %d, want 1", got)
+	}
+	if got := p.findShort("missing"); got != -1 {
+		t.Fatalf("findShort(missing) = %d, want -1", got)
+	}
+	if got := p.findShort("verbose"); got != -1 {
+		t.Fatalf("findShort(verbose) = %d, want -1", got)
+	}
+}
