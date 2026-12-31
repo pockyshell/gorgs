@@ -5,6 +5,9 @@ import (
 	"strings"
 )
 
+// Validate checks that every flag marked as Required was provided by the user.
+// It returns an error listing all missing required flag names in registration
+// order, or nil when validation succeeds.
 func (p *Parser) Validate() error {
 	var missing []string
 	for _, flag := range p.Flags {
