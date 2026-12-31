@@ -7,14 +7,18 @@ import (
 	"testing"
 )
 
+// errWriteFailed is used to verify that PrintHelp propagates writer errors.
 var errWriteFailed = errors.New("write failed")
 
+// failingWriter is an io.Writer that always returns an error.
 type failingWriter struct{}
 
+// Write always fails to test error propagation from PrintHelp.
 func (failingWriter) Write([]byte) (int, error) {
 	return 0, errWriteFailed
 }
 
+// TestHelp verifies generated help output for empty and populated parsers.
 func TestHelp(t *testing.T) {
 	t.Run("no flags", func(t *testing.T) {
 		p := NewParser()
@@ -79,6 +83,7 @@ func TestHelp(t *testing.T) {
 	})
 }
 
+// TestPrintHelp verifies writing help to an output and propagating write errors.
 func TestPrintHelp(t *testing.T) {
 	p := NewParser()
 	if err := p.Register(Flag{
