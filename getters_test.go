@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// TestGetFlag verifies lookup by long and short names and missing flag errors.
 func TestGetFlag(t *testing.T) {
 	p := &Parser{
 		Flags: []Flag{
@@ -43,6 +44,7 @@ func TestGetFlag(t *testing.T) {
 	}
 }
 
+// TestIsSet verifies whether a flag was provided during parsing.
 func TestIsSet(t *testing.T) {
 	p := &Parser{
 		Flags: []Flag{
@@ -84,6 +86,7 @@ func TestIsSet(t *testing.T) {
 	}
 }
 
+// TestGetBool verifies boolean getter values and error cases.
 func TestGetBool(t *testing.T) {
 	p := NewParser()
 	if err := p.Register(Flag{Name: "verbose", ShortName: "v", Type: BoolFlag}); err != nil {
@@ -128,6 +131,7 @@ func TestGetBool(t *testing.T) {
 	}
 }
 
+// TestGetInt verifies integer getter values and error cases.
 func TestGetInt(t *testing.T) {
 	p := NewParser()
 	if err := p.Register(Flag{Name: "count", ShortName: "c", Type: IntFlag}); err != nil {
@@ -172,6 +176,7 @@ func TestGetInt(t *testing.T) {
 	}
 }
 
+// TestGetString verifies string getter values and error cases.
 func TestGetString(t *testing.T) {
 	p := NewParser()
 	if err := p.Register(Flag{Name: "name", ShortName: "n", Type: StringFlag}); err != nil {
