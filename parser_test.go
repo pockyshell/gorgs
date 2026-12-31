@@ -14,3 +14,25 @@ func TestNewParser(t *testing.T) {
 		t.Fatalf("NewParser() Flags length = %d, want 0", len(p.Flags))
 	}
 }
+
+func TestFindLong(t *testing.T) {
+	p := &Parser{
+		Flags: []Flag{
+			{Name: "verbose", ShortName: "v"},
+			{Name: "count", ShortName: "c"},
+		},
+	}
+
+	if got := p.findLong("verbose"); got != 0 {
+		t.Fatalf("findLong(verbose) = %d, want 0", got)
+	}
+	if got := p.findLong("count"); got != 1 {
+		t.Fatalf("findLong(count) = %d, want 1", got)
+	}
+	if got := p.findLong("missing"); got != -1 {
+		t.Fatalf("findLong(missing) = %d, want -1", got)
+	}
+	if got := p.findLong("v"); got != -1 {
+		t.Fatalf("findLong(v) = %d, want -1", got)
+	}
+}
