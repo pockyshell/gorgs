@@ -244,3 +244,30 @@ func TestParse(t *testing.T) {
 		}
 	})
 }
+
+func TestFlagValue(t *testing.T) {
+	p := &Parser{}
+
+	args := []string{"--name", "value", "extra"}
+	i := 0
+	got, err := p.flagValue(args, &i, "--name")
+	if err != nil {
+		t.Fatalf("flagValue() error = %v", err)
+	}
+	if got != "value" {
+		t.Fatalf("flagValue() = %q, want value", got)
+	}
+	if i != 1 {
+		t.Fatalf("flagValue() index = %d, want 1", i)
+	}
+
+	missing := []string{"--name"}
+	i = 0
+	_, err = p.flagValue(missing, &i, "--name")
+	if err == nil || !strings.Contains(err.Error(), "requires a value") {
+		t.Fatalf("flagValue() error = %v, want requires a value", err)
+	}
+	if i != 0 {
+		t.Fatalf("flagValue() changed index to %d, want 0", i)
+	}
+}
