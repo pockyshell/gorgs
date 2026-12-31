@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// TestRegister covers flag defaults, type checks, and duplicate validation.
 func TestRegister(t *testing.T) {
 	t.Run("missing name", func(t *testing.T) {
 		p := NewParser()
