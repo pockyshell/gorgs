@@ -100,7 +100,8 @@ func (p *Parser) Parse(args []string) error {
 
 		flag.Changed = true
 	}
-
+	
+	p.Validate()
 	return nil
 }
 
