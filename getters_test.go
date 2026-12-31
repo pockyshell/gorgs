@@ -83,3 +83,47 @@ func TestIsSet(t *testing.T) {
 		t.Fatal("IsSet(missing) = true, want false")
 	}
 }
+
+func TestGetBool(t *testing.T) {
+	p := NewParser()
+	if err := p.Register(Flag{Name: "verbose", ShortName: "v", Type: BoolFlag}); err != nil {
+		t.Fatal(err)
+	}
+
+	got, err := p.GetBool("verbose")
+	if err != nil {
+		t.Fatalf("GetBool(verbose) error = %v", err)
+	}
+	if got {
+		t.Fatal("GetBool(verbose) = true, want false")
+	}
+
+	if err := p.Parse([]string{"-v"}); err != nil {
+		t.Fatalf("Parse() error = %v", err)
+	}
+	got, err = p.GetBool("v")
+	if err != nil {
+		t.Fatalf("GetBool(v) error = %v", err)
+	}
+	if !got {
+		t.Fatal("GetBool(v) = false, want true")
+	}
+
+	if _, err := p.GetBool("missing"); err == nil || !strings.Contains(err.Error(), "not found") {
+		t.Fatalf("GetBool(missing) error = %v, want not found", err)
+	}
+
+	if err := p.Register(Flag{Name: "name", Type: StringFlag}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := p.GetBool("name"); err == nil || !strings.Contains(err.Error(), "not a bool flag") {
+		t.Fatalf("GetBool(name) error = %v, want not a bool flag", err)
+	}
+
+	broken := &Parser{
+		Flags: []Flag{{Name: "broken", Type: BoolFlag, Value: "nope"}},
+	}
+	if _, err := broken.GetBool("broken"); err == nil || !strings.Contains(err.Error(), "invalid bool value") {
+		t.Fatalf("GetBool(broken) error = %v, want invalid bool value", err)
+	}
+}
