@@ -2,6 +2,7 @@ package gorgs
 
 import (
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
 )
@@ -40,6 +41,13 @@ func (p *Parser) Parse(args []string) error {
 
 		if arg == "--" {
 			break
+		}
+
+		if arg == "--help" {
+			if err := p.PrintHelp(os.Stdout); err != nil {
+				return err
+			}
+			return ErrHelp
 		}
 
 		if !strings.HasPrefix(arg, "-") || arg == "-" {
