@@ -7,8 +7,13 @@ import (
 	"strings"
 )
 
+// ErrHelp is returned by Parse when the --help flag is passed. Callers should
+// check for it with errors.Is and exit successfully because help output has
+// already been printed.
 var ErrHelp = errors.New("help requested")
 
+// Help returns a formatted help message listing all registered flags with
+// their short and long names, value types, descriptions, and required markers.
 func (p *Parser) Help() string {
 	var b strings.Builder
 
@@ -65,6 +70,7 @@ func (p *Parser) Help() string {
 	return b.String()
 }
 
+// PrintHelp writes the formatted help message to w.
 func (p *Parser) PrintHelp(w io.Writer) error {
 	_, err := io.WriteString(w, p.Help())
 	return err
