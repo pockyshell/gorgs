@@ -6,6 +6,7 @@ import (
 	"testing"
 )
 
+// TestNewParser verifies that NewParser returns an initialized empty parser.
 func TestNewParser(t *testing.T) {
 	p := NewParser()
 	if p == nil {
@@ -19,6 +20,7 @@ func TestNewParser(t *testing.T) {
 	}
 }
 
+// TestFindLong verifies long-name lookup for existing and missing flags.
 func TestFindLong(t *testing.T) {
 	p := &Parser{
 		Flags: []Flag{
@@ -41,6 +43,7 @@ func TestFindLong(t *testing.T) {
 	}
 }
 
+// TestFindShort verifies short-name lookup for existing and missing flags.
 func TestFindShort(t *testing.T) {
 	p := &Parser{
 		Flags: []Flag{
@@ -64,6 +67,7 @@ func TestFindShort(t *testing.T) {
 	}
 }
 
+// TestParse covers supported flag forms, parsing errors, help, and validation.
 func TestParse(t *testing.T) {
 	register := func(t *testing.T, p *Parser, flag Flag) {
 		t.Helper()
@@ -245,6 +249,7 @@ func TestParse(t *testing.T) {
 	})
 }
 
+// TestFlagValue verifies reading the next argument and reporting missing values.
 func TestFlagValue(t *testing.T) {
 	p := &Parser{}
 
