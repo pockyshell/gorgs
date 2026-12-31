@@ -2,6 +2,10 @@ package gorgs
 
 import "errors"
 
+// Register adds a flag to the parser. It validates that the flag has a name,
+// a supported type, a value matching that type, and unique long and short
+// names. Missing values are replaced with type-appropriate zero values, and
+// Changed is always reset to false for newly registered flags.
 func (p *Parser) Register(flag Flag) error {
 	if flag.Name == "" {
 		return errors.New("flag's option 'name' not specified")
