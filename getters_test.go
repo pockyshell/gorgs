@@ -127,3 +127,47 @@ func TestGetBool(t *testing.T) {
 		t.Fatalf("GetBool(broken) error = %v, want invalid bool value", err)
 	}
 }
+
+func TestGetInt(t *testing.T) {
+	p := NewParser()
+	if err := p.Register(Flag{Name: "count", ShortName: "c", Type: IntFlag}); err != nil {
+		t.Fatal(err)
+	}
+
+	got, err := p.GetInt("count")
+	if err != nil {
+		t.Fatalf("GetInt(count) error = %v", err)
+	}
+	if got != 0 {
+		t.Fatalf("GetInt(count) = %d, want 0", got)
+	}
+
+	if err := p.Parse([]string{"-c", "-5"}); err != nil {
+		t.Fatalf("Parse() error = %v", err)
+	}
+	got, err = p.GetInt("c")
+	if err != nil {
+		t.Fatalf("GetInt(c) error = %v", err)
+	}
+	if got != -5 {
+		t.Fatalf("GetInt(c) = %d, want -5", got)
+	}
+
+	if _, err := p.GetInt("missing"); err == nil || !strings.Contains(err.Error(), "not found") {
+		t.Fatalf("GetInt(missing) error = %v, want not found", err)
+	}
+
+	if err := p.Register(Flag{Name: "name", Type: StringFlag}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := p.GetInt("name"); err == nil || !strings.Contains(err.Error(), "not an int flag") {
+		t.Fatalf("GetInt(name) error = %v, want not an int flag", err)
+	}
+
+	broken := &Parser{
+		Flags: []Flag{{Name: "broken", Type: IntFlag, Value: "nope"}},
+	}
+	if _, err := broken.GetInt("broken"); err == nil || !strings.Contains(err.Error(), "invalid int value") {
+		t.Fatalf("GetInt(broken) error = %v, want invalid int value", err)
+	}
+}
